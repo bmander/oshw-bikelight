@@ -1,0 +1,40 @@
+# Bill of Materials (skeleton)
+
+Prices are rough hobbyist-quantity estimates and will be refined as parts are pinned.
+Every line should have ≥2 interchangeable sources before it's considered "final".
+
+## Electronics
+
+| Ref      | Part                          | Qty | Est. $ | Notes / alternates                     |
+|----------|-------------------------------|-----|--------|----------------------------------------|
+| BT1      | **Protected** Li-ion cell (per case) | 1–2 | 4–9 | 18650 / 21700 / 2×18650∥; internal protection (no on-board IC) |
+| —        | Cell holder (in case)          | 1   | 0.30   | Per-case; wired to board pads, NOT board-mounted |
+| J2       | Battery pads / 2-pin JST        | 1   | 0.05   | B+/B− interface so one board fits all cases |
+| U1       | TP4056 charge controller       | 1   | 0.20   | Charges cell from USB (ESOP-8)         |
+| J1       | USB-C recept. TYPE-C-31-M-12   | 1   | 0.10   | LCSC C165948 (JLCPCB Basic); 5.1k ×2 on CC |
+| U5       | TI TPS2121 priority power MUX  | 1   | 0.66   | USB-priority ORing, 4.5 A, internal ideal diodes (LCSC C485916) |
+| U3       | ATtiny85 MCU                   | 1   | 0.60   | Runs off VSYS, no LDO needed            |
+| U4       | TI TPS61500 boost LED driver   | 1   | 0.8–1.4 | Analog DIMC pin + programmable OVP; HTSSOP-14 PowerPad |
+| Rsense   | LED current-set resistor        | 1   | 0.02   | I = 0.200 V / Rsense; **0.27 Ω** for ~0.74 A |
+| C_dimc   | DIMC cap (flicker-free dim)     | 1   | 0.02   | 1 µF on TPS61500 DIMC; PWM goes raw to EN |
+| L1       | Power inductor (~10 µH)         | 1   | 0.15   | Per TPS61500 app circuit / current       |
+| D2       | Boost Schottky (~40 V)          | 1   | 0.05   | TPS61500 is non-synchronous              |
+| D1       | **Cree XHP50.2 6 V**, 16 mm MCPCB | 1 | 5–9 | 5000 K; DK `XHP50B-...0D0BJ450E` (70 CRI) or Convoy 90-CRI star |
+| SW1      | 6 mm tactile, C&K PTS645 SMD   | 1   | 0.15   | LCSC C221880; fp `Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92` |
+| —        | Passives (R/C)                 | ~15 | 0.50   | 0603/0805 for hand-soldering           |
+| PCB      | 2-layer, ~50×25 mm             | —   | ~2/ea  | At qty 5 from common fabs               |
+| **Sub**  |                               |     | **~10–16** |                                     |
+
+## Optics & mechanical
+
+| Item                         | Qty | Est. $ | Notes                              |
+|------------------------------|-----|--------|------------------------------------|
+| TIR lens: Carclo 10195 (~27°) | 1  | 1.70   | XHP50-matched, medium; oval option 10197 (Mouser/Arrow) |
+| Lens holder: Carclo 10425    | 1   | 0.40   | 20 mm hex holder for the optic     |
+| Printed case (filament)      | —   | ~0.50  | One of 3 variants (18650/21700/2×18650); PETG/ASA |
+| Printed GoPro-style mount tab | —  | ~0.30  | Reuse the GoPro bar-mount ecosystem |
+| M3 screws / heat-set inserts | ~4  | 0.30   |                                    |
+| O-ring / gasket / silicone   | 1   | 0.20   | Weather sealing                    |
+
+**Rough total: ~$11–16 in parts** (excluding printer/solder time), most of which is
+the cell and LED.
