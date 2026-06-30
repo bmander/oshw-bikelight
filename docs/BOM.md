@@ -38,3 +38,20 @@ Every line should have ≥2 interchangeable sources before it's considered "fina
 
 **Rough total: ~$11–16 in parts** (excluding printer/solder time), most of which is
 the cell and LED.
+
+## Programming tools (one-time, reusable — NOT per-board)
+
+The board has no ISP connector; firmware flashes onto bare **Tag-Connect TC2030** pads (J4).
+You buy these once and reuse them for every board.
+
+| Item | Part # | ~$ | Source | Note |
+|------|--------|----|--------|------|
+| Tag-Connect cable (no-legs) | **TC2030-IDC-NL** | 34 | Tag-Connect / DigiKey | Pogo-pin "plug of nails" → standard 6-pin (2×3, 0.1″) AVR-ISP socket. Hand-held during flash. |
+| (optional) retaining clip | TC2030-CLIP | 5–10 | Tag-Connect | Hands-free retention; else just hold the cable. |
+| AVR ISP programmer | **USBasp + 10→6 adapter** | 8–12 | generic (e.g. Amazon B07KKGSSBN) | USBasp ships 10-pin; the bundled 10→6 adapter gives the 6-pin header the TC2030-IDC mates to. |
+| — or — | **Arduino as ISP** | 0 | spare Uno/Nano | "ArduinoISP" sketch + a 2×3 male header to mate the cable. Free if you have one. |
+
+Pad/pin order is straight-through standard AVR-ISP-6 (1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RST, 6 GND) —
+no swap. (The premium Atmel-ICE route needs a different cable, **TC2030-ICESPI-NL** — overkill here.)
+
+**Tools total: ~$45 once** (TC2030-IDC-NL + USBasp), or ~$34 if you already have an Arduino.

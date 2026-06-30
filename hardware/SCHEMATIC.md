@@ -14,6 +14,7 @@ to transcribe into KiCad.
 > block** (DW01A/FS8205/R4/R5/C4) by requiring a **protected 18650** — which also merges `B-`
 > into a single `GND`. Kept all load-bearing parts (COMP, OVP, soft-starts, CP2 divider, BAT
 > cap) and the battery-monitor divider R12/R13 (firmware low-battery alert on the main beam).
+> Later added **R15** (1 kΩ ST-isolation for clean in-circuit ISP flashing) → **41 parts**.
 > SKiDL source `skidl/bikelight.py` reflects this; rationale in `../docs/RESEARCH-NOTES.md`.
 
 ---
@@ -112,7 +113,7 @@ to transcribe into KiCad.
 | 5 | OV1 | `GND` (OV disabled) |
 | 6 | PR1 | R_pr1a/R_pr1b junction |
 | 7 | IN1 | `VBUS` + C_in1a/C_in1b |
-| 9 | ST | `USB_S` → MCU PB1 (internal pull-up; no external R) |
+| 9 | ST | → **R15 (1 kΩ)** → `USB_S` (MCU PB1). Series R isolates ST so an ISP programmer can drive PB1/MISO during flashing (internal pull-up on ST; no pull-up needed on PB1). |
 | 10 | ILIM | R_ilim → GND |
 | 11 | SS | C_ss → GND |
 | 12 | GND | `GND` |
@@ -143,8 +144,9 @@ to transcribe into KiCad.
 | C1 | MCU decap | `Device:C` | `C_0805` | 100 nF (single; bulk on VSYS elsewhere) |
 | SW1 | Mode button, C&K PTS645 6 mm (LCSC C221880) | `Switch:SW_Push` | `Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92` | active-low; **internal** pull-up |
 | R11 | RESET pullup | `Device:R` | `R_0805` | 10 kΩ (noise immunity) |
+| R15 | ST series (ISP isolation) | `Device:R` | `R_0805` | **1 kΩ**: U5 ST → PB1, lets a programmer override ST on PB1/MISO during in-circuit flashing |
 | R12,R13 | VBAT divider | `Device:R` | `R_0805` | **1 MΩ / 300 kΩ** (µA drain) |
-| J4 | AVR ISP header | `Connector_Generic:Conn_02x03_Odd_Even` | 2×3 1.27/2.54 mm | flash |
+| J4 | AVR ISP — **bare Tag-Connect pads** (no connector) | `Connector_Generic:Conn_02x03_Odd_Even` | `Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical` | flash via TC2030 clip; pads 1–6 = MISO/VCC/SCK/MOSI/RST/GND |
 
 > `USB_S` now comes from the TPS2121 **ST pin** (no divider needed) — HIGH = USB/no-source,
 > LOW = on battery.
@@ -172,9 +174,13 @@ PB0–PB4 usable (PB5 = RESET). EN-as-dim freed a pin vs. the draft, so `USB_S` 
 | 7 | PB2 | `BTN` (INT0, **internal** pullup, SW1→GND) | ICSP SCK |
 | 8 | VCC | `VSYS` | — |
 
-> Program with USB unplugged + button released (PB0/PB1/PB2 are shared with ICSP). `USB_S` on
-> PB1/MISO is driven by the TPS2121 ST pin (open-drain w/ internal pull-up) — high-Z enough
-> not to fight the programmer, but flashing with USB out avoids any contention.
+> **Flashing:** PB0/PB1/PB2 are shared with MOSI/MISO/SCK, so flash with the **button released**.
+> The **R15 series resistor** isolates the TPS2121 ST pin, so the programmer can drive PB1/MISO
+> cleanly **regardless of USB state** (no need to unplug or keep USB connected). The board must be
+> powered during flashing (USB or cell); set the programmer not to also drive VCC. The simplest
+> option is still to **pre-flash the ATtiny before assembly**. The board's USB-C is power-only —
+> not a programming port; all flashing is via the **J4 Tag-Connect (TC2030) ISP pads** — no
+> connector is populated; a spring-pin clip presses onto the pads for the few seconds of flashing.
 
 ---
 
@@ -192,7 +198,7 @@ PB0–PB4 usable (PB5 = RESET). EN-as-dim freed a pin vs. the draft, so `USB_S` 
 **OVP**: Rov1/Rov2 junction → U4.11
 **SS**: Css → U4.5 ; **COMP**: Cc → U4.8 ; **FREQ**: Rfreq → U4.10 ; **DIMC**: C_dimc → U4.6
 **`VBAT_S`**: R12/R13 junction → U3 PB3
-**`USB_S`**: U5.9 ST → U3 PB1
+**`USB_S`**: U5.9 ST → R15 (1 kΩ) → U3 PB1 · J4.1 MISO
 **`BTN`**: U3 PB2 · SW1→GND (internal pull-up)
 **`RST`**: U3 PB5 · R11→VSYS · J4 RESET
 **ICSP J4**: MISO=PB1, VCC=VSYS, SCK=PB2, MOSI=PB0, RST=PB5, GND

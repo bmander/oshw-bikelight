@@ -130,5 +130,6 @@ Dropped DW01A + FS8205 + R4/R5/C4 (−5 parts) by requiring a **protected 18650*
 internal PCB does over-charge/discharge/over-current cutoff; trip current (~5–10 A) is well above
 our ~2.3 A peak. Removing the low-side protection FETs merges `B-` into a single `GND`. Kept the
 TPS2121 power MUX (live-USB / no-cell operation) and R12/R13 battery sense (firmware low-battery
-alert on the main beam, read against the ATtiny 1.1 V bandgap ref). Board: 56 → 40 parts.
+alert on the main beam, read against the ATtiny 1.1 V bandgap ref). Board: 56 → 40 parts
+(then +R15, a 1 kΩ ST-isolation resistor for clean in-circuit ISP flashing → 41).
 For unprotected high-drain cells, re-add the DW01A/FS8205 block (symbols remain in the library).

@@ -46,5 +46,10 @@ The ATtiny85 runs at its **factory-default 1 MHz** (CKDIV8) — no fuse changes 
 
 ## Flashing
 
-Any AVR ISP programmer (USBasp, USBtinyISP, or an Arduino-as-ISP) via the 6-pin ISP header (J4).
-PB0/PB1/PB2 are shared with MOSI/MISO/SCK, so program with USB unplugged and the button released.
+Any AVR ISP programmer (USBasp, or an Arduino-as-ISP) via the **J4 Tag-Connect TC2030 pads** — no
+connector is populated; a spring-pin clip (**TC2030-IDC-NL**) presses on to flash. The clip +
+programmer are one-time reusable tools — see the "Programming tools" table in `../docs/BOM.md`.
+PB0/PB1/PB2 are shared with MOSI/MISO/SCK, so flash with the **button released**. The board's R15
+series resistor isolates the TPS2121 ST pin, so PB1/MISO flashes cleanly regardless of USB state;
+the board just needs power (USB or cell) and the programmer should not also drive VCC. Simplest of
+all is to pre-flash the ATtiny before assembly. The USB-C port is power-only — not a programming port.

@@ -80,7 +80,9 @@ VBUS += U5["7"]                           # IN1
 VBAT += U5["2"]                           # IN2
 VSYS += U5["1"], U5["8"]                  # OUT (both pins)
 GND += U5["4"], U5["5"], U5["12"]   # OV2, OV1, GND (RUX HotRod has no thermal pad)
-USB_S += U5["9"]                          # ST -> MCU
+# ST -> PB1 through a series R so an ISP programmer can override ST on PB1/MISO
+# (PB1 doubles as MISO; without this, ST sinking low fights the programmer during flashing).
+Rst = R("R15", "1k"); U5["9"] += Rst[1]; Rst[2] += USB_S
 C("C9", "1u")[1, 2] += VBUS, GND
 C("C10", "10u", C1206)[1, 2] += VBUS, GND     # IN1 + cable-inductance bulk
 C("C11", "1u")[1, 2] += VBAT, GND             # IN2
@@ -141,9 +143,9 @@ R11 = R("R11", "10k"); VSYS += R11[1]; R11[2] += RST       # reset pullup (noise
 R12, R13 = R("R12", "1M"), R("R13", "300k")
 VBAT += R12[1]; R12[2] += VBAT_S; VBAT_S += R13[1]; R13[2] += GND
 
-# AVR ISP header (2x3): 1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RST, 6 GND
+# AVR ISP as bare Tag-Connect pads (no connector populated): 1 MISO, 2 VCC, 3 SCK, 4 MOSI, 5 RST, 6 GND
 J4 = Part("Connector_Generic", "Conn_02x03_Odd_Even", ref="J4",
-          footprint="Connector_PinHeader_2.54mm:PinHeader_2x03_P2.54mm_Vertical")
+          footprint="Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical")
 USB_S += J4[1]; VSYS += J4[2]; BTN += J4[3]; PWM += J4[4]; RST += J4[5]; GND += J4[6]
 
 # ===========================================================================
