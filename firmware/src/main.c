@@ -27,6 +27,7 @@
 #include <avr/interrupt.h>
 #include <avr/sleep.h>
 #include <avr/eeprom.h>
+#include <util/atomic.h>
 #include <util/delay.h>
 
 #define EN      PB0   /* OC0A PWM -> EN */
@@ -37,7 +38,7 @@
 static const uint8_t LEVELS[] = { 18, 80, 255 };   /* low, med, high (>=~1% min) */
 #define NLEV (sizeof(LEVELS) / sizeof(LEVELS[0]))
 
-/* blink patterns: on/off milliseconds (STEADY = always on) */
+/* blink patterns: on/off milliseconds. A 0 phase means "stay here" -> STEADY. */
 enum { P_STEADY, P_SLOW, P_FAST, P_PULSE, NPAT };
 static const uint16_t PAT_ON[]  = { 0, 500, 120,   60 };
 static const uint16_t PAT_OFF[] = { 0, 500, 120, 1400 };
@@ -47,15 +48,36 @@ static const uint16_t PAT_OFF[] = { 0, 500, 120, 1400 };
 #define VBAT_WARN 730
 #define VBAT_CUT  620
 
+/* UI / housekeeping timing (ms) — the bits most likely to be retuned */
+#define HOLD_MS           800   /* press-and-hold to turn off */
+#define CLICK_MS          300   /* double-click window */
+#define DEBOUNCE_MS        20
+#define BATT_MS          1000   /* battery sample interval */
+#define STUTTER_PERIOD_MS 5000  /* low-batt warning cadence */
+#define STUTTER_BLANK_MS    80  /* low-batt warning blip length */
+#define TICK_DIV            4   /* Timer0 overflows (~256 us) per ~1 ms tick */
+
 uint8_t EEMEM ee_level = NLEV - 1;
 uint8_t EEMEM ee_pat   = P_STEADY;
 
-/* ~1 ms tick from Timer0 overflow (~3.9 kHz / 4) */
+/* ~1 ms tick from Timer0 overflow (~3.9 kHz / TICK_DIV) */
 volatile uint16_t g_ms;
-ISR(TIM0_OVF_vect) { static uint8_t d; if (++d >= 4) { d = 0; g_ms++; } }
+ISR(TIM0_OVF_vect) { static uint8_t d; if (++d >= TICK_DIV) { d = 0; g_ms++; } }
 ISR(PCINT0_vect)   { }   /* button wake — nothing to do */
 
-static uint16_t now(void) { uint16_t t; cli(); t = g_ms; sei(); return t; }
+static uint16_t now(void)
+{
+    uint16_t t;
+    ATOMIC_BLOCK(ATOMIC_RESTORESTATE) { t = g_ms; }
+    return t;
+}
+#define SINCE(base) ((uint16_t)(t - (base)))   /* wrap-safe elapsed time; uses local `t` */
+
+static void save_settings(uint8_t level, uint8_t pat)
+{
+    eeprom_update_byte(&ee_level, level);
+    eeprom_update_byte(&ee_pat,   pat);
+}
 
 /* drive EN: duty 0 holds EN low (driver off); else fast-PWM at `duty` */
 static void led(uint8_t duty)
@@ -69,13 +91,19 @@ static void led(uint8_t duty)
     }
 }
 
+static void adc_convert(void)
+{
+    ADCSRA |= (1 << ADSC);
+    loop_until_bit_is_clear(ADCSRA, ADSC);
+}
+
 /* one VBAT reading on ADC3 against the 1.1 V bandgap (absolute, VSYS-independent) */
 static uint16_t read_vbat(void)
 {
     ADMUX  = (1 << REFS1) | (1 << MUX1) | (1 << MUX0);     /* 1.1V ref, ADC3 */
     ADCSRA = (1 << ADEN) | (1 << ADPS1) | (1 << ADPS0);    /* enable, /8 */
-    ADCSRA |= (1 << ADSC); while (ADCSRA & (1 << ADSC));   /* discard (ref settle) */
-    ADCSRA |= (1 << ADSC); while (ADCSRA & (1 << ADSC));
+    adc_convert();                                         /* discard (ref settle) */
+    adc_convert();
     uint16_t v = ADC;
     ADCSRA = 0;                                            /* ADC off */
     return v;
@@ -115,9 +143,11 @@ int main(void)
     for (;;) {
         if (!on) {                          /* OFF: sleep, wake on button -> ON */
             sleep_off();
-            _delay_ms(20);                  /* debounce */
-            on = 1; consumed = 1; prev = 1; press_t = now();
-            phase_on = 1; phase_t = now(); low = 0; batt_t = now();
+            _delay_ms(DEBOUNCE_MS);
+            uint16_t t0 = now();
+            press_t = phase_t = batt_t = t0;
+            on = 1; consumed = 1; prev = 1; phase_on = 1; low = 0;
+            set_sleep_mode(SLEEP_MODE_IDLE);   /* ON: idle between ticks (PWM keeps running) */
             continue;
         }
 
@@ -125,10 +155,9 @@ int main(void)
         uint8_t  b = btn_down();
 
         if (b && !prev) press_t = t;                         /* press edge */
-        if (b && !consumed && (uint16_t)(t - press_t) >= 800) {
+        if (b && !consumed && SINCE(press_t) >= HOLD_MS) {
             on = 0; consumed = 1;                            /* hold -> OFF */
-            eeprom_update_byte(&ee_level, level);
-            eeprom_update_byte(&ee_pat,   pat);
+            save_settings(level, pat);
             while (btn_down()) { }
             continue;
         }
@@ -138,15 +167,14 @@ int main(void)
         }
         prev = b;
 
-        if (clicks && (uint16_t)(t - click_t) > 300) {       /* resolve clicks */
-            if (clicks == 1) level = (level + 1) % NLEV;     /* short -> brightness */
-            else             pat   = (pat   + 1) % NPAT;     /* double -> pattern */
+        if (clicks && SINCE(click_t) > CLICK_MS) {           /* resolve clicks */
+            if (clicks == 1) { if (++level >= NLEV) level = 0; }  /* short -> brightness */
+            else             { if (++pat   >= NPAT) pat   = 0; }  /* double -> pattern */
             clicks = 0;
-            eeprom_update_byte(&ee_level, level);
-            eeprom_update_byte(&ee_pat,   pat);
+            save_settings(level, pat);
         }
 
-        if ((uint16_t)(t - batt_t) >= 1000) {                /* battery check */
+        if (SINCE(batt_t) >= BATT_MS) {                      /* battery check */
             batt_t = t;
             if (!usb_present()) {
                 uint16_t v = read_vbat();
@@ -160,19 +188,16 @@ int main(void)
 
         uint8_t eff = low ? 0 : level;                       /* warn clamps to low */
 
-        uint8_t want;                                        /* pattern engine */
-        if (pat == P_STEADY) {
-            want = 1;
-        } else {
-            uint16_t dur = phase_on ? PAT_ON[pat] : PAT_OFF[pat];
-            if ((uint16_t)(t - phase_t) >= dur) { phase_on = !phase_on; phase_t = t; }
-            want = phase_on;
-        }
+        uint16_t dur = phase_on ? PAT_ON[pat] : PAT_OFF[pat];   /* pattern engine */
+        if (dur && SINCE(phase_t) >= dur) { phase_on = !phase_on; phase_t = t; }
+        uint8_t want = phase_on;
         if (low) {                                           /* low-batt stutter */
-            if ((uint16_t)(t - stutter_t) >= 5000) stutter_t = t;
-            if ((uint16_t)(t - stutter_t) < 80) want = 0;
+            if (SINCE(stutter_t) >= STUTTER_PERIOD_MS) stutter_t = t;
+            if (SINCE(stutter_t) < STUTTER_BLANK_MS) want = 0;
         }
 
         led(want ? LEVELS[eff] : 0);
+
+        sleep_enable(); sleep_cpu(); sleep_disable();        /* idle until next tick */
     }
 }
