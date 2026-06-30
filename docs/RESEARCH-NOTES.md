@@ -133,3 +133,15 @@ TPS2121 power MUX (live-USB / no-cell operation) and R12/R13 battery sense (firm
 alert on the main beam, read against the ATtiny 1.1 V bandgap ref). Board: 56 → 40 parts
 (then +R15, a 1 kΩ ST-isolation resistor for clean in-circuit ISP flashing → 41).
 For unprotected high-drain cells, re-add the DW01A/FS8205 block (symbols remain in the library).
+
+## Boost inductor L1 — Sunlord MWSA0603S-100MT (LCSC C132141)
+At the 0.74 A/700 lm operating point: avg inductor current ~1.65 A, peak ~1.8 A; TPS61500
+limit 3.0 A min/3.8 A typ → want Isat ≥ ~4 A (limit before saturation), Irms ≥ ~2.5 A.
+- **Sunlord MWSA0603S-100MT** (LCSC C132141, JLCPCB Extended, ~$0.10–0.12): 10 µH, Isat 5.5 A
+  (30 % drop)/4.4 A (20 %), Irms 4.5 A @40 °C, DCR ~68 mΩ, **7.0×6.6×2.8 mm** shielded molded.
+  No stock KiCad footprint → custom `bikelight:L_Sunlord_MWSA0603S_7.0x6.6mm` (pads 2.35×3.5 mm,
+  3.7 mm gap, 6.05 mm pitch, per the MWSA-S datasheet land pattern). 3D model: grab Sunlord/LCSC STEP.
+- **Alt (Digikey/Mouser, ready KiCad fp+STEP): Coilcraft XAL7030-103MEC** — 10 µH, Isat 7.7 A,
+  DCR 60 mΩ, 7.5×7.5×3.1 mm, ~$1. Coilcraft provides the KiCad symbol/footprint/3D.
+- DCR loss at 1.65 A ≈ 0.18 W — sub-50 mΩ isn't worth chasing in this size. (Low-DCR same-size
+  upgrade = Coilcraft XGL7030-103; bigger low-DCR LCSC = Sunlord MWSA1004S-100MT 30 mΩ/10×11.5 mm.)

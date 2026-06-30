@@ -125,7 +125,7 @@ to transcribe into KiCad.
 | Ref | Part | Symbol | Footprint | Value/Notes |
 |-----|------|--------|-----------|-------------|
 | U4 | TI **TPS61500PWPR** (LCSC C71160) | `bikelight:TPS61500` | `Package_SO:Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm_ThermalVias` | ✅ KiCad 10 name |
-| L1 | Power inductor | `Device:L` | `Inductor_SMD:L_12x12mm_H6mm` (placeholder) | **10 µH, Isat ≥ 3.6 A** — verify vs real part |
+| L1 | **Sunlord MWSA0603S-100MT** (LCSC C132141) | `Device:L` | `bikelight:L_Sunlord_MWSA0603S_7.0x6.6mm` | **10 µH**, Isat 5.5 A, DCR ~68 mΩ, 7.0×6.6 mm shielded. Alt: Coilcraft XAL7030-103MEC (DK/Mouser) |
 | D2 | Catch Schottky | `Device:D_Schottky` | `D_SMA` | SS34 / SS3P6L (≥40 V) |
 | Rsn | LED sense | `Device:R` | `R_1206` (≥0.25 W) | **0.27 Ω** → I_LED ≈ 0.74 A (~700 lm) |
 | Cin | VIN cap | `Device:C` | `C_1206` | 10 µF (one ceramic) |
@@ -257,4 +257,5 @@ and does USB-priority ORing in one chip — no external FET or Schottky.
 3. Use a **protected 18650** (the default build has no on-board protection IC).
 4. Current-limit sanity (already computed): 0.74 A / ~5.7 V from Vin 3.0 V → peak inductor ≈1.7 A vs
    TPS61500 3 A min I_LIM → ~43 % margin. LED = Cree XHP50.2 6 V; optic = Carclo 10195 + 10425.
-5. Pick the **inductor/cap part numbers** (L1 10 µH ≥3.6 A, etc.).
+5. ✅ **L1 picked** — Sunlord MWSA0603S-100MT (custom footprint built). Optionally pin exact
+   cap part numbers/voltage ratings, but generic 0805/1206 ceramics at the listed values are fine.

@@ -106,7 +106,8 @@ GND += U4["7"], U4["12"], U4["13"], U4["14"], U4["15"]   # AGND, PGND x3, EP
 SW += U4["1"], U4["2"]                    # SW (both)
 VLEDN += U4["9"]                          # FB = top of Rsense
 PWM += U4["4"]                            # EN <- ATtiny PB0
-L1 = Part("Device", "L", ref="L1", value="10u", footprint="Inductor_SMD:L_12x12mm_H6mm")  # >=3.6A; verify vs real part
+L1 = Part("Device", "L", ref="L1", value="10u",  # Sunlord MWSA0603S-100MT, LCSC C132141 (Coilcraft XAL7030-103MEC = DK/Mouser alt)
+          footprint="bikelight:L_Sunlord_MWSA0603S_7.0x6.6mm")
 VSYS += L1[1]; L1[2] += SW
 D2 = Part("Device", "D_Schottky", ref="D2", value="SS34", footprint="Diode_SMD:D_SMA")
 SW += D2["A"]; D2["K"] += VLEDP           # catch diode SW -> VLED+

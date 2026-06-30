@@ -32,8 +32,13 @@ KiCad → Preferences → Manage Symbol Libraries → add `bikelight.kicad_sym` 
   y=±0.35) to inner planes for current/heat; see the footprint `descr`.
 
 ## Footprint library
-Add `../footprints/bikelight.pretty` as a footprint library nicknamed **`bikelight`**
-(Preferences → Manage Footprint Libraries → Project tab) so the symbol's footprint field resolves.
+`../footprints/bikelight.pretty` holds the custom footprints:
+- `TPS2121_RUX0012A_VQFN-HR-12` — the power-MUX HotRod package.
+- `L_Sunlord_MWSA0603S_7.0x6.6mm` — the L1 boost inductor (Sunlord MWSA0603S-100MT, no stock fp).
+
+Add it as a footprint library nicknamed **`bikelight`** (Preferences → Manage Footprint Libraries →
+Project tab) so the symbol/component footprint fields resolve. (Neither custom footprint ships a 3D
+model; grab the vendor STEP if you want them rendered — purely cosmetic.)
 
 ## Notes
 - Symbols are electrical/logical only (rectangular body, sensible pin types for ERC). Pin

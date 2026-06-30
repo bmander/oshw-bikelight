@@ -17,7 +17,7 @@ Every line should have ≥2 interchangeable sources before it's considered "fina
 | U4       | TI TPS61500 boost LED driver   | 1   | 0.8–1.4 | Analog DIMC pin + programmable OVP; HTSSOP-14 PowerPad |
 | Rsense   | LED current-set resistor        | 1   | 0.02   | I = 0.200 V / Rsense; **0.27 Ω** for ~0.74 A |
 | C_dimc   | DIMC cap (flicker-free dim)     | 1   | 0.02   | 1 µF on TPS61500 DIMC; PWM goes raw to EN |
-| L1       | Power inductor (~10 µH)         | 1   | 0.15   | Per TPS61500 app circuit / current       |
+| L1       | Sunlord MWSA0603S-100MT 10 µH   | 1   | 0.12   | LCSC C132141; Isat 5.5 A, 7×6.6 mm shielded (Coilcraft XAL7030-103MEC = DK/Mouser alt) |
 | D2       | Boost Schottky (~40 V)          | 1   | 0.05   | TPS61500 is non-synchronous              |
 | D1       | **Cree XHP50.2 6 V**, 16 mm MCPCB | 1 | 5–9 | 5000 K; DK `XHP50B-...0D0BJ450E` (70 CRI) or Convoy 90-CRI star |
 | SW1      | 6 mm tactile, C&K PTS645 SMD   | 1   | 0.15   | LCSC C221880; fp `Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92` |

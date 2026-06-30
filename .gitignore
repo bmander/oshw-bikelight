@@ -28,14 +28,11 @@ firmware/tools/
 firmware/*.elf
 firmware/*.hex
 
-# KiCad GUI project files (schematic/PCB are maintained from the SKiDL source)
-# NOTE: our authored .kicad_sym (symbols) and .kicad_mod (footprints) are NOT ignored.
-*.kicad_pro
-*.kicad_sch
-*.kicad_pcb
+# KiCad GUI: the bikelight project (.kicad_pro/.sch/.pcb under hardware/kicad/) IS tracked.
+# Kept out: the throwaway "Untitled" project, KiCad's .history backups, and per-user
+# .kicad_prl settings (the latter via the *.kicad_prl rule in the KiCad block above).
 **/.history/
 /hardware/Untitled/
-/hardware/kicad/
 
 # SKiDL run byproducts (regenerated each run)
 hardware/skidl/*.erc
