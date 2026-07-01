@@ -55,3 +55,4 @@ skidl.log
 hardware/skidl/v2/**/*.net
 *.log
 __pycache__/
+.pytest_cache/
