@@ -355,7 +355,7 @@
   "pcbnew": {
     "last_paths": {
       "idf": "",
-      "netlist": "../../skidl/v2/blocks/board_io.net",
+      "netlist": "../../skidl/v2/bikelight_v2.net",
       "plot": "",
       "specctra_dsn": "",
       "vrml": ""
