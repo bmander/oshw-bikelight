@@ -72,7 +72,7 @@ manufacturable implementation without touching its neighbors.
 | — rectifier | | SS34 Schottky | C8678 | **Basic** | 0.03 | 3.3M |
 | — sense R | | sub-ohm ~0.86 Ω ≥0.5 W (0.6 V/0.7 A) | — | Extended | — | — |
 | **Dimming** | (internal to TPS61500) | **series N-FET PWM**: AO3400A in the LED return, gate = DIM; boost runs steady (flicker-free, no soft-start limit) | C700857 | **Basic** | ~0.02 | huge |
-| — OVP clamp | | VOUT→FB clamp diode + divider (open-LED holds ~8–9 V; FP6291 internal OVP is only 16 V) | — | Basic | ~0.02 | — |
+| — open-LED | | rely on FP6291 internal 16 V OVP (hiccup) + ≥16 V-rated parts (25 V cap, 40 V Schottky, 30 V FET) | — | — | — | — |
 | **Connectors** | THT + Tag-Connect | SMD, JLC-placeable (TBD) | — | — | — | — |
 | **Protection** | (in cell) | unchanged — protected cell | — | — | — | — |
 
@@ -87,8 +87,11 @@ one-time feeder fee; everything else Basic. No shortages. IC cost ~3× lower tha
   gate driven by `DIM`; the boost runs steady so there's no soft-start/flicker limit. `EN`
   turns the driver fully off. (FB-injection was dropped: the 0.6 V sense node is too
   low-impedance to dim from a GPIO without a buffer.)
-- **Open-LED protection = external VOUT→FB clamp** (FP6291 internal OVP is 16 V — too high
-  for a 6 V design); output cap rated ≥25 V.
+- **Open-LED protection = FP6291 internal 16 V OVP** (hiccup) with parts rated for it
+  (output cap ≥25 V, Schottky 40 V, N-FET 30 V). An external VOUT→FB clamp was tried and
+  **removed** — SPICE (`hardware/spice/ovp_clamp.cir`) proved it ineffective: the 0.87 Ω
+  sense resistor loads FB, so a high-value clamp divider can only push ~µA and VOUT still
+  runs to 16 V. Nothing is over-stressed at 16 V, so the internal OVP is a sufficient backstop.
 - **Battery sense = CH32V003 PVD** (no external parts): on battery VSYS≈VBAT, so firmware
   watches VDD via the programmable voltage detector. Sidesteps the ratiometric-ADC problem.
 - **Booster brightness = ~0.69 A / ~700 lm** (Rsense 0.87 Ω; FP6291 2.5 A limit).

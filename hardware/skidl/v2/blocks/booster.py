@@ -4,10 +4,13 @@ Interface:  VSYS (in) + EN (on/off) + DIM (PWM) -> constant-current LEDP/LEDN.
 - CC: sense R on FB (FB=0.6V -> I_LED = 0.6/Rsense ~= 0.69 A ~ 700 lm).
 - Dimming: series AO3400A N-FET in the LED return, gate = DIM (PWM). Boost runs
   steady while the FET chops -> flicker-free, no soft-start limit.
-- Open-LED OVP: FP6291 internal OVP is 16 V (won't protect a 6 V design), so a
-  VOUT->FB clamp (R403/R404 + D401) holds VOUT ~8-9 V on a disconnected LED.
+- Open-LED: rely on the FP6291's internal 16 V OVP (hiccup). A VOUT->FB clamp was
+  tried and REMOVED - SPICE (../../../hardware/spice/ovp_clamp.cir) showed it's
+  ineffective: the 0.87 ohm sense R loads FB, so a high-value clamp divider can't
+  raise FB. Instead we rate parts for the 16 V excursion: output cap >=25 V,
+  Schottky 40 V, N-FET 30 V. Nothing is over-stressed at 16 V.
 - OC pin left floating -> full internal 2.5 A limit (headroom over ~1.9 A peak).
-Output cap is >=25 V for the OVP excursion. See ../../../docs/ARCHITECTURE.md.
+See ../../../docs/ARCHITECTURE.md.
 """
 import os, sys
 
@@ -49,13 +52,7 @@ def booster(VSYS, GND, DIM, EN, LEDP, LEDN):
     u["3"] += FB
     R("R401", "100k")[1, 2] += DIM, GND              # gate pulldown -> off at reset
     R("R402", "0.87", R2512)[1, 2] += FB, GND        # sense: 0.6V/0.87 ~= 0.69 A
-
-    # open-LED over-voltage clamp: VOUT high -> pull FB up -> regulate VOUT ~8-9 V
-    tap = Net("OVP")
-    R("R403", "91k")[1, 2] += LEDP, tap
-    R("R404", "11k")[1, 2] += tap, GND
-    dc = Part("Device", "D_Schottky_Small", ref="D401", footprint="Diode_SMD:D_SOD-323")
-    dc["A"] += tap; dc["K"] += FB
+    # open-LED handled by the FP6291 internal 16 V OVP + >=16 V-rated parts (see docstring)
     return u
 
 

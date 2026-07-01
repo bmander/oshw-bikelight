@@ -14,7 +14,9 @@ def test_parts():
     _, GND, *_ = build()
     p = parts(GND)
     assert p["U400"].name == "FP6291" and p["Q400"].name == "AO3400A"
-    assert {"L400", "D400", "D401", "R402", "R403", "R404"} <= set(p)
+    assert {"L400", "D400", "R402"} <= set(p)
+    # the ineffective FB-injection OVP clamp was removed (SPICE, ovp_clamp.cir)
+    assert "D401" not in p and "R403" not in p and "R404" not in p
 
 
 def test_power_stage():
@@ -43,8 +45,6 @@ def test_safety_nets():
     VSYS, GND, DIM, EN, LEDP, LEDN = build()
     assert value(GND, "R400") == "100k"          # EN pulldown (off at reset)
     assert value(GND, "R401") == "100k"          # gate pulldown (off at reset)
-    # open-LED OVP clamp divider fraction ~0.1 -> clamps VOUT well under the 16 V internal OVP
-    frac = ohms(value(GND, "R404")) / (ohms(value(GND, "R403")) + ohms(value(GND, "R404")))
-    assert 0.08 <= frac <= 0.13
-    # output bulk cap must tolerate the OVP excursion -> 1210 (>=25 V) part
+    # open-LED runs to the FP6291 internal 16 V OVP -> output bulk cap must be
+    # rated for it: 1210 (>=25 V) part
     assert "1210" in footprint(GND, "C402")

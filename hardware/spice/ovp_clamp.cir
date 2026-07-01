@@ -1,0 +1,42 @@
+* Bikelight booster open-LED OVP clamp - SPICE verification
+* Tests a VOUT->FB clamp (91k/11k divider + diode into FB) against the FP6291
+* constant-current loop (FB regulated to 0.6 V), modeled behaviorally since the
+* FP6291 has no SPICE model: the boost servos VOUT until FB=0.6 V, capped at the
+* 16 V internal OVP. Fault = LED disconnected at the connector.
+*
+* RESULT: the clamp is INEFFECTIVE. Open-LED -> VOUT = 16 V, FB = 0.13 mV. The
+* 0.87 ohm sense resistor on FB is far too low-impedance for the 91k clamp
+* divider to raise FB, so the loop never backs off. This deck is why the clamp
+* was REMOVED from booster.py: instead we rely on the FP6291 internal 16 V OVP
+* with parts rated for it (25 V cap, 40 V Schottky, 30 V FET). This is the record.
+
+.param ropen=1m        ; LED path: 1m = connected, 1e12 = open (fault)
+
+* --- behavioral FP6291 CC loop: integrate (0.6 - FB) -> VOUT, clamp [3,16] V ---
+Berr 0 ni   I = 0.6 - V(fb)
+Cint ni 0 1u ic=6.6
+Rsh  ni 0 100meg
+Bout vout 0 V = min(16, max(3, V(ni)))
+
+* --- LED string (~6 V, 2 dies) + series N-FET (DIM on) + CC sense resistor ---
+VLED  vout ledc 6
+Rconn ledc qd {ropen}
+Rqon  qd fb 0.05        ; AO3400 on-resistance
+R402  fb 0 0.87         ; sense: I_LED = 0.6 / 0.87 ~= 0.69 A
+
+* --- the OVP clamp under test (booster.py R403/R404 + D401) ---
+R403 vout tap 91k
+R404 tap 0 11k
+Dcl  tap fb DCL
+.model DCL D (IS=5e-9 N=1.05 RS=1 BV=40)
+
+.control
+tran 2u 1m uic
+meas tran vout_norm FIND v(vout) AT=0.9m
+meas tran fb_norm   FIND v(fb)   AT=0.9m
+alter Rconn = 1e12
+tran 2u 1m uic
+meas tran vout_open FIND v(vout) AT=0.9m
+meas tran fb_open   FIND v(fb)   AT=0.9m
+.endc
+.end

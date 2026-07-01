@@ -19,7 +19,7 @@ def block_of(ref):
 def test_part_count():
     nets = build()
     circuit = nets["GND"].circuit
-    assert len(circuit.parts) == 37
+    assert len(circuit.parts) == 34
 
 
 def test_erc_clean():
