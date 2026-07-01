@@ -1,0 +1,58 @@
+* Bikelight discrete USB-priority power MUX - SPICE verification
+* Mirrors hardware/skidl/v2/blocks/power_mux.py exactly. All-discrete
+* (AO3401 P-FETs + MMBT3904 NPN), so behavior is fully simulatable - no vendor
+* IC models needed. Verifies: USB priority (even vs a FULL 4.2V cell),
+* source-follows-active-input, NO battery back-feed (body diodes), the ~5us
+* handover on unplug, on-state drop, and the SRC (USB-present) logic level.
+*
+* Device models are reasonable approximations (AO3401: Vth ~= -1.4V, Rds ~60mOhm
+* @Vgs=-4.5V, + explicit body diode; MMBT3904 = standard 2N3904 Gummel-Poon), so
+* this is a design-INTENT check, not a guaranteed-silicon result.
+
+.param vbatt=4.2       ; full cell = worst case for holding USB priority
+
+* --- sources / load ---
+VBAT  vbat 0 {vbatt}
+VUSB  usb  0 PULSE(0 5 2m 10u 10u 4m 100m)   ; unplugged -> plug @2ms -> unplug @6ms
+ILOAD vsys 0 1.5                             ; booster draw from VSYS
+
+* --- MUX (net-for-net with power_mux.py) ---
+XQ1  usb  g1 vsys AO3401     ; Q200 USB  pass-FET  D=usb  S=vsys G=g1
+XQ2  vbat g2 vsys AO3401     ; Q201 batt pass-FET  D=vbat S=vsys G=g2
+Q3   g1   b3 0    MMBT3904   ; Q202 priority NPN   C=g1 B=b3 E=gnd
+R200 usb  b3  10k            ; NPN base drive (and base-low when USB=0)
+R201 vsys g1  100k           ; USB-FET gate pull-up -> off when NPN off
+R202 usb  g2  1k             ; batt-FET gate toward USB -> off when USB present
+R203 g2   0   100k           ; batt-FET gate pulldown -> on when USB absent
+R204 usb  src 100k           ; SRC divider (high = USB present)
+R205 src  0   100k
+C200 vsys 0   22u            ; VSYS bulk / handover hold-up
+
+* --- device models ---
+.subckt AO3401 d g s
+M1 d g s s PFET
+Dbody d s DBODY              ; body diode: anode=drain, cathode=source
+.model PFET  PMOS (LEVEL=1 VTO=-1.4 KP=5 LAMBDA=0.02)
+.model DBODY D    (IS=5e-9 N=1.2 RS=0.02)
+.ends
+
+.model MMBT3904 NPN (IS=6.734f BF=416 VAF=74 IKF=66.8m ISE=6.734f NE=1.26
++ RB=10 RC=1 CJE=4.5p CJC=3.6p TF=301p TR=240n)
+
+.control
+tran 5u 8m
+* on battery (t=1.8ms): VSYS ~= VBAT, battery sourcing the load, SRC low
+meas tran vsys_bat   FIND v(vsys) AT=1.8m
+meas tran ibat_bat   FIND i(vbat) AT=1.8m
+meas tran src_bat    FIND v(src)  AT=1.8m
+* on USB (t=5.5ms): VSYS ~= USB, battery ISOLATED (i(vbat)~=0), Q2 off, SRC high
+meas tran vsys_usb   FIND v(vsys) AT=5.5m
+meas tran ibat_usb   FIND i(vbat) AT=5.5m
+meas tran vg1_usb    FIND v(g1)   AT=5.5m
+meas tran vg2_usb    FIND v(g2)   AT=5.5m
+meas tran src_usb    FIND v(src)  AT=5.5m
+* after unplug (t=7.8ms): back on battery
+meas tran vsys_back  FIND v(vsys) AT=7.8m
+meas tran ibat_back  FIND i(vbat) AT=7.8m
+.endc
+.end

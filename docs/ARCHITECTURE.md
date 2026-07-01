@@ -102,6 +102,11 @@ MUX 200s · MCU 300s · booster 400s. New symbols added to `symbols/bikelight.ki
 
 ## Remaining open items
 - **MUX:** copper pour under the AO3401A (or parallel a 2nd per branch) for 2.5 A thermal.
+  SPICE-verified (`hardware/spice/power_mux.cir`): USB priority holds vs a full 4.2 V cell,
+  battery is isolated on USB (~5 nA back-feed), clean handover. **Low-cell finding:** at a
+  depleted 3.0 V cell under 1.5 A the pass-FET drop (~0.2 V) sags **VSYS to ~2.80 V** — below
+  the nominal 3.0 V floor but still within FP6291 (2.6 V) / CH32V003 (2.7 V) range. Paralleling
+  the FETs recovers ~0.1 V; treat `VSYS ≥ 3.0 V` as nominal (drops to ~2.8 V at end-of-charge).
 - **Connectors:** J2/J3 are SMD JST-PH placeholders — confirm the final JLC-placeable part.
 - **Booster:** tune the OVP clamp divider (R403/R404) + sense R power rating on the bench.
 - **Firmware:** rewrite the one-button logic for CH32V003 (RISC-V, `ch32v003fun`) —
