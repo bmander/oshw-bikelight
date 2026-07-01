@@ -50,3 +50,8 @@ hardware/kicad/bikelight/fab/*
 !hardware/kicad/bikelight/fab/bikelight-bom.csv
 bikelight.log
 skidl.log
+
+# v2 per-block + assembly netlists (regenerable from the .py modules)
+hardware/skidl/v2/**/*.net
+*.log
+__pycache__/

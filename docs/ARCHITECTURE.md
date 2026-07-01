@@ -71,7 +71,8 @@ manufacturable implementation without touching its neighbors.
 | — inductor | | 4.7 µH / Isat 2.9 A | C206284 | Extended | 0.04 | 6k |
 | — rectifier | | SS34 Schottky | C8678 | **Basic** | 0.03 | 3.3M |
 | — sense R | | sub-ohm ~0.86 Ω ≥0.5 W (0.6 V/0.7 A) | — | Extended | — | — |
-| **Dimming** | (internal to TPS61500) | **FB-injection analog**: MCU PWM → RC → summing R into FP6291 FB; EN = on/off | Basic passives | Basic | ~0.02 | — |
+| **Dimming** | (internal to TPS61500) | **series N-FET PWM**: AO3400A in the LED return, gate = DIM; boost runs steady (flicker-free, no soft-start limit) | C700857 | **Basic** | ~0.02 | huge |
+| — OVP clamp | | VOUT→FB clamp diode + divider (open-LED holds ~8–9 V; FP6291 internal OVP is only 16 V) | — | Basic | ~0.02 | — |
 | **Connectors** | THT + Tag-Connect | SMD, JLC-placeable (TBD) | — | — | — | — |
 | **Protection** | (in cell) | unchanged — protected cell | — | — | — | — |
 
@@ -82,16 +83,30 @@ one-time feeder fee; everything else Basic. No shortages. IC cost ~3× lower tha
 - **MCU = CH32V003** — needs a **WCH-LinkE (~$5, one-time tool)**; firmware gets a small
   RISC-V rewrite (`ch32v003fun`). Pin budget (SOP-8, 6 GPIO): DIM-PWM, EN, BTN, VBAT-ADC,
   SRC, + SWIO(prog) — fits, tight; TSSOP-20 variant is same price if more IO wanted.
-- **Dimming = FB-injection analog** — steady DC (no flicker), `DIM` PWM filtered to a DC
-  level summed into FB; `EN` from the MCU turns the driver fully off.
-- **Booster brightness = 0.7 A / ~700 lm held** (FP6291 2.5 A programmed limit).
+- **Dimming = series N-FET PWM** — an AO3400A (Basic) in the LED return chops the current,
+  gate driven by `DIM`; the boost runs steady so there's no soft-start/flicker limit. `EN`
+  turns the driver fully off. (FB-injection was dropped: the 0.6 V sense node is too
+  low-impedance to dim from a GPIO without a buffer.)
+- **Open-LED protection = external VOUT→FB clamp** (FP6291 internal OVP is 16 V — too high
+  for a 6 V design); output cap rated ≥25 V.
+- **Battery sense = CH32V003 PVD** (no external parts): on battery VSYS≈VBAT, so firmware
+  watches VDD via the programmable voltage detector. Sidesteps the ratiometric-ADC problem.
+- **Booster brightness = ~0.69 A / ~700 lm** (Rsense 0.87 Ω; FP6291 2.5 A limit).
 
-## Open per-block design items
-- **Booster:** confirm FP6291 **open-LED / OVP** behavior (boost runs away with no LED) —
-  add a Zener/OVP clamp if the part lacks it. Size sense R = 0.6 V / 0.7 A ≈ 0.86 Ω.
-- **MUX:** parallel the AO3401A per branch (or a solid copper pour) for 2.5 A thermal.
-- **Connectors:** pick SMD, JLC-placeable parts for the battery/LED pigtails.
-- **Firmware:** port the one-button logic to CH32V003 (RISC-V); PWM→FB dimming + EN off.
+## Modular SKiDL structure (`hardware/skidl/v2/`)
+Each block is a function taking only interface nets, in `blocks/<block>.py`, runnable
+standalone to emit its own `<block>.net`; `bikelight_v2.py` wires them all and emits the
+full `bikelight_v2.net` (39 parts, ERC-clean). Ref ranges: charger 100s · USB 150s ·
+MUX 200s · MCU 300s · booster 400s. New symbols added to `symbols/bikelight.kicad_sym`:
+`CH32V003J4M6`, `FP6291`.
 
-Status: interfaces frozen, v2 palette + key decisions locked; next is the block-by-block
-schematic rebuild. The v1 design is preserved in git history (through `88d6c9c`).
+## Remaining open items
+- **MUX:** copper pour under the AO3401A (or parallel a 2nd per branch) for 2.5 A thermal.
+- **Connectors:** J2/J3 are SMD JST-PH placeholders — confirm the final JLC-placeable part.
+- **Booster:** tune the OVP clamp divider (R403/R404) + sense R power rating on the bench.
+- **Firmware:** rewrite the one-button logic for CH32V003 (RISC-V, `ch32v003fun`) —
+  `DIM` PWM on PC4/TIM1_CH4, `EN` on PC1, button on PC2, low-batt via PVD.
+
+Status: interfaces frozen; all 5 blocks built as modular SKiDL + assembled (v2 netlist
+ERC-clean). Next: KiCad layout (per-block placement → full-netlist wiring) + firmware.
+The v1 design is preserved in git history (through `88d6c9c`).
