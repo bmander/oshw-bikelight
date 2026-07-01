@@ -89,9 +89,9 @@ C("C11", "1u")[1, 2] += VBAT, GND             # IN2
 C("C12", "1u")[1, 2] += VSYS, GND
 C("C13", "100u", C1210)[1, 2] += VSYS, GND    # OUT switchover hold-up
 # PR1 divider off VBUS, CP2 divider off VBAT (USB priority)
-Rp1a, Rp1b = R("R20", "5.1k"), R("R21", "5k")
+Rp1a, Rp1b = R("R20", "5.1k"), R("R21", "5.1k")  # 5.1k (E24/Basic) ~ the 5k design value
 VBUS += Rp1a[1]; Rp1a[2] += PR1N; U5["6"] += PR1N; PR1N += Rp1b[1]; Rp1b[2] += GND
-Rc2a, Rc2b = R("R22", "6.65k"), R("R23", "5k")
+Rc2a, Rc2b = R("R22", "6.8k"), R("R23", "5.1k")  # 6.8k (Basic) ~ 6.65k; 5.1k ~ 5k
 VBAT += Rc2a[1]; Rc2a[2] += CP2N; U5["3"] += CP2N; CP2N += Rc2b[1]; Rc2b[2] += GND
 Rilim = R("R24", "30k"); U5["10"] += Rilim[1]; Rilim[2] += GND
 C("C15", "100n")[1, 2] += U5["11"], GND       # SS
@@ -114,11 +114,11 @@ SW += D2["A"]; D2["K"] += VLEDP           # catch diode SW -> VLED+
 C("C5", "10u", C1206)[1, 2] += VSYS, GND  # VIN bulk (one ceramic suffices)
 C("C16", "10u", C1206)[1, 2] += VLEDP, GND   # VOUT
 Rsn = R("Rsn", "0.27", R1206); VLEDN += Rsn[1]; Rsn[2] += GND   # sense -> 0.74A
-Rfreq = R("R25", "80k"); U4["10"] += Rfreq[1]; Rfreq[2] += GND
+Rfreq = R("R25", "82k"); U4["10"] += Rfreq[1]; Rfreq[2] += GND  # 82k (E12) ~ 80k -> fsw ~1.17MHz
 C("C17", "470n")[1, 2] += U4["8"], GND    # COMP
 C("C18", "47n")[1, 2] += U4["5"], GND     # SS
 C("C19", "1u")[1, 2] += U4["6"], GND      # DIMC
-Rov1, Rov2 = R("R26", "49.9k"), R("R27", "10k")
+Rov1, Rov2 = R("R26", "51k"), R("R27", "10k")  # 51k (Basic) ~ 49.9k -> OVP trip ~7.5V
 VLEDP += Rov1[1]; Rov1[2] += OVP_MID; U4["11"] += OVP_MID; OVP_MID += Rov2[1]; Rov2[2] += GND
 
 J3 = Part("Connector_Generic", "Conn_01x02", ref="J3",

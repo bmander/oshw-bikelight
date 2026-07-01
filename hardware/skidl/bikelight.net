@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "bikelight.py")
-    (date "06/30/2026 02:03 PM")
+    (date "06/30/2026 07:46 PM")
     (tool "SKiDL (2.2.3)")
     (sheet
       (number 1)
@@ -13,7 +13,7 @@
         (company)
         (rev)
         (date)
-        (source "bikelight.py")
+        (source "../../bikelight.py")
         (comment
           (number "1")
           (value ""))
@@ -55,7 +55,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "FKXs0jqevy")
+          (name "SKiDL Tag") "F1zWLa2xqO")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -65,7 +65,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "85d16fff-4839-5471-998e-d0c1affe6b51"))
+      (tstamps "d7a498e7-716e-5db9-aa1f-421d02194cae"))
     (comp
       (ref "C10")
       (value "10u")
@@ -79,7 +79,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "foOPcWXWui")
+          (name "SKiDL Tag") "7Nil0iEGYi")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -89,7 +89,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "0bed74cc-2c15-584d-9b2c-460b8b7ba7bf"))
+      (tstamps "65f9f3ef-430b-57bb-a1e1-da5da22f0f9a"))
     (comp
       (ref "C11")
       (value "1u")
@@ -103,7 +103,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "Got_7XF_5a")
+          (name "SKiDL Tag") "HU3CXZzW2H")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -113,7 +113,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "bf1dae45-c73d-5c12-a866-de9458b63267"))
+      (tstamps "495df129-afec-5988-8e45-73ccf113f251"))
     (comp
       (ref "C12")
       (value "1u")
@@ -127,7 +127,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "OeQVJWGo_m")
+          (name "SKiDL Tag") "h_poxKTtlO")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -137,7 +137,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "1b6edf9e-095f-5297-a841-b1d19d70cfc5"))
+      (tstamps "bad05953-b058-5e4a-958d-c200d680c28c"))
     (comp
       (ref "C13")
       (value "100u")
@@ -151,7 +151,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "4zC12HVfk2")
+          (name "SKiDL Tag") "doVM_k0UHg")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -161,7 +161,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "b0538e77-afa6-5120-9b79-7aef26571b4c"))
+      (tstamps "e78c23a5-7d71-5370-8a3d-75560adc6058"))
     (comp
       (ref "C15")
       (value "100n")
@@ -175,7 +175,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "SYB_LBRytm")
+          (name "SKiDL Tag") "pp5diupAuA")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -185,7 +185,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "befe75f8-59ea-5b07-b424-ba25c4d70686"))
+      (tstamps "b9f749d3-e385-5832-912f-f9593b00d49d"))
     (comp
       (ref "C16")
       (value "10u")
@@ -199,7 +199,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "OAOIwaXiU1")
+          (name "SKiDL Tag") "_Jn06_ol5U")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -209,7 +209,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "55ccddf4-2568-56ea-9322-72cefb3be8f2"))
+      (tstamps "f623955e-bf1a-50a4-bd43-584e0d994af1"))
     (comp
       (ref "C17")
       (value "470n")
@@ -223,7 +223,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "wb9K784VKj")
+          (name "SKiDL Tag") "xqmDEfBeGS")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -233,7 +233,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "feee3363-cf08-5a81-bcb5-282384e1490d"))
+      (tstamps "e6214386-7971-5cdf-a15c-23f61543f6ec"))
     (comp
       (ref "C18")
       (value "47n")
@@ -247,7 +247,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "f4UnUUSgEt")
+          (name "SKiDL Tag") "LI0ebNNvyX")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -257,7 +257,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "ffd94047-fba2-5b18-8341-9c21ec7c50ee"))
+      (tstamps "ac53d6cd-1aef-5cec-938d-45d617ba940b"))
     (comp
       (ref "C19")
       (value "1u")
@@ -271,7 +271,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "0jzLUzwwVA")
+          (name "SKiDL Tag") "3MJItIxHt4")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -281,7 +281,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "714dcdef-8ecf-5ea7-a49b-7c0cb364cdf2"))
+      (tstamps "22a9c951-1e72-584d-9a22-d7c4573f8754"))
     (comp
       (ref "C5")
       (value "10u")
@@ -295,7 +295,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "NVjFl0GlXP")
+          (name "SKiDL Tag") "LqIhjAceYG")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -305,7 +305,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "02a42258-7369-5107-8c73-25cf8e67eae3"))
+      (tstamps "424c1f21-f8b0-5fb6-a475-d0fc400d6d51"))
     (comp
       (ref "C7")
       (value "10u")
@@ -319,7 +319,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "wKFOf8tCIO")
+          (name "SKiDL Tag") "EDb48Ze2My")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -329,7 +329,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "d19b36de-0004-5c45-8b63-89c539e4901b"))
+      (tstamps "5ae396fd-c58e-5640-82b4-2a4139de5ebb"))
     (comp
       (ref "C8")
       (value "10u")
@@ -343,7 +343,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "dKlPIHdd5v")
+          (name "SKiDL Tag") "GNoD9zmylu")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -353,7 +353,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "11471790-0956-5efd-8d26-b63795250662"))
+      (tstamps "b82e43c9-dd65-5849-8b5b-ee7af63f4014"))
     (comp
       (ref "C9")
       (value "1u")
@@ -367,7 +367,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "9XaVP_HStk")
+          (name "SKiDL Tag") "Bi0hmfxVbx")
         (field
           (name "SKiDL Line") "bikelight.py:44"))
       (libsource
@@ -377,7 +377,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "b24266bc-130a-56dc-8afb-34345626f85f"))
+      (tstamps "3d87a652-ea60-5084-80e2-f0030fbc4835"))
     (comp
       (ref "D2")
       (value "SS34")
@@ -391,7 +391,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "Rq7_7E_Ek0")
+          (name "SKiDL Tag") "6wMMwGfkYN")
         (field
           (name "SKiDL Line") "bikelight.py:112"))
       (libsource
@@ -401,7 +401,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "444dd5dc-8baa-5441-a2ea-37d418cea9ee"))
+      (tstamps "cecd6d99-473d-5a19-a687-98ae664ee3bb"))
     (comp
       (ref "J1")
       (value "USB_C_Receptacle_USB2.0_16P")
@@ -415,7 +415,7 @@
         (field
           (name "Datasheet") "https://www.usb.org/sites/default/files/documents/usb_type-c.zip")
         (field
-          (name "SKiDL Tag") "kqv_c9A7Ol")
+          (name "SKiDL Tag") "W4wfBN_7SZ")
         (field
           (name "SKiDL Line") "bikelight.py:49"))
       (libsource
@@ -425,7 +425,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "6438ea6c-9d0f-5a4c-8ace-d66285ca1cfc"))
+      (tstamps "5d4ccc8b-0d60-5569-9487-e337c4939f78"))
     (comp
       (ref "J2")
       (value "Conn_01x02")
@@ -439,7 +439,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "vFC0OlZtGK")
+          (name "SKiDL Tag") "kyoOjJmRBX")
         (field
           (name "SKiDL Line") "bikelight.py:71"))
       (libsource
@@ -449,7 +449,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "3869f176-6f32-5dc4-840f-e20e05eef438"))
+      (tstamps "c760ed51-001d-51d3-879a-8ca7e29e524f"))
     (comp
       (ref "J3")
       (value "Conn_01x02")
@@ -463,7 +463,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "dXknWButIz")
+          (name "SKiDL Tag") "uzIkDuVYQp")
         (field
           (name "SKiDL Line") "bikelight.py:124"))
       (libsource
@@ -473,7 +473,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "b465dc11-108b-5ef6-8709-90eb93d8a330"))
+      (tstamps "f6a1c9f1-3179-5c15-86bd-44c525465f6a"))
     (comp
       (ref "J4")
       (value "Conn_02x03_Odd_Even")
@@ -487,7 +487,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "bkXHMiWX29")
+          (name "SKiDL Tag") "zRz0QqigL0")
         (field
           (name "SKiDL Line") "bikelight.py:148"))
       (libsource
@@ -497,7 +497,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "dc24aee8-40f1-5a6d-8af4-bb6e83e0a4c4"))
+      (tstamps "6cd9b5c2-cdcf-56d9-a2bf-7e12a6e62622"))
     (comp
       (ref "L1")
       (value "10u")
@@ -511,7 +511,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "G0WpULc1oe")
+          (name "SKiDL Tag") "b5nHAWkVpT")
         (field
           (name "SKiDL Line") "bikelight.py:109"))
       (libsource
@@ -521,7 +521,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "bc76dee9-e841-5b1c-9e8d-d514957f6cd5"))
+      (tstamps "e4fe2b08-3682-525a-9e7c-768864bbe8a2"))
     (comp
       (ref "R1")
       (value "5.1k")
@@ -535,7 +535,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "_B2OFD_VOG")
+          (name "SKiDL Tag") "wXNsdCbeop")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -545,7 +545,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "ef5d5774-e215-596d-8ab9-c19557d45f12"))
+      (tstamps "8fe2bc45-6991-5d92-b86a-5b25d74491c4"))
     (comp
       (ref "R11")
       (value "10k")
@@ -559,7 +559,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "y5Qsv4NiWo")
+          (name "SKiDL Tag") "Hr043jM8CD")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -569,7 +569,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "e8ac788d-d028-5fa1-9a5a-cfe7421296f0"))
+      (tstamps "17f2710a-ab6a-5cbd-89bb-ab759e88d382"))
     (comp
       (ref "R12")
       (value "1M")
@@ -583,7 +583,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "ROK0Us3yEe")
+          (name "SKiDL Tag") "yYTphDcXNu")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -593,7 +593,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "1e19e81d-8591-5e33-9234-0455c63cb99b"))
+      (tstamps "7665ee78-5ac6-5d00-8312-21d5e84dbdb9"))
     (comp
       (ref "R13")
       (value "300k")
@@ -607,7 +607,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "yaBYg9enLE")
+          (name "SKiDL Tag") "daCQIPzS5L")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -617,7 +617,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "4857c885-1824-5945-a32e-167a606a47e5"))
+      (tstamps "84267572-1558-551d-bc42-9607adece188"))
     (comp
       (ref "R15")
       (value "1k")
@@ -631,7 +631,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "mpa3Ykecpw")
+          (name "SKiDL Tag") "orWhnHtale")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -641,7 +641,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "bb2b123e-d73c-5f96-985a-11e32920e8dd"))
+      (tstamps "ac9b0b28-5574-50d2-a606-b95e23d3ba90"))
     (comp
       (ref "R2")
       (value "5.1k")
@@ -655,7 +655,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "jxXM2gQk7v")
+          (name "SKiDL Tag") "OCgSF9DEm5")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -665,7 +665,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "36155ded-96da-5d5c-b11d-51c582cb37da"))
+      (tstamps "ebb9da34-7799-5485-8df1-6501dc8c41c4"))
     (comp
       (ref "R20")
       (value "5.1k")
@@ -679,7 +679,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "YPNMxSohnR")
+          (name "SKiDL Tag") "hm3qMQYF6k")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -689,10 +689,10 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "1b4a06cc-28bb-5293-af60-3f9bcf2e914d"))
+      (tstamps "316fd6fc-3077-53b6-9aea-1882afb9d6b4"))
     (comp
       (ref "R21")
-      (value "5k")
+      (value "5.1k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0805_2012Metric")
       (fields
@@ -703,7 +703,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "VESdM89Apq")
+          (name "SKiDL Tag") "95GiXsE_Yl")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -713,10 +713,10 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "3156e541-4525-5bb6-80f7-3345a4639791"))
+      (tstamps "9061c045-f200-5a67-a806-97a5993b3a92"))
     (comp
       (ref "R22")
-      (value "6.65k")
+      (value "6.8k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0805_2012Metric")
       (fields
@@ -727,7 +727,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "lEEckl39mR")
+          (name "SKiDL Tag") "glErVxTE2K")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -737,10 +737,10 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "2f8f80f3-ebc3-5eee-82ee-6b28951e5dbd"))
+      (tstamps "60ba1672-be8b-514d-85ad-c67051886739"))
     (comp
       (ref "R23")
-      (value "5k")
+      (value "5.1k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0805_2012Metric")
       (fields
@@ -751,7 +751,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "Ei2o71ZRVt")
+          (name "SKiDL Tag") "HpxJY6V0zo")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -761,7 +761,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "9a2eab22-c25f-515c-a950-b469d5d74b34"))
+      (tstamps "367cdd51-4507-5abc-814e-c60cac436877"))
     (comp
       (ref "R24")
       (value "30k")
@@ -775,7 +775,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "cY_nw4UZOa")
+          (name "SKiDL Tag") "sRz45dB3Ts")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -785,10 +785,10 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "f9ea7dd2-c026-5ea7-8384-75dce9b0faa9"))
+      (tstamps "9bcf3f0a-da18-5659-a087-8d95cd58e370"))
     (comp
       (ref "R25")
-      (value "80k")
+      (value "82k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0805_2012Metric")
       (fields
@@ -799,7 +799,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "70m74MZcgd")
+          (name "SKiDL Tag") "63MPRaAeyy")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -809,10 +809,10 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "12fef267-d077-55cd-a2e8-150cb6481493"))
+      (tstamps "3665d757-f1b1-5fa7-ae03-cee69ff0ca84"))
     (comp
       (ref "R26")
-      (value "49.9k")
+      (value "51k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0805_2012Metric")
       (fields
@@ -823,7 +823,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "aRe4I2IVID")
+          (name "SKiDL Tag") "XycAJzKqx3")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -833,7 +833,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "4921a62b-94ce-57f3-b82a-3d4d2fbf74fe"))
+      (tstamps "050cdfcb-b6ee-5f02-ac2f-ffdbb9a9a3a6"))
     (comp
       (ref "R27")
       (value "10k")
@@ -847,7 +847,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "nqTfR7sb1x")
+          (name "SKiDL Tag") "Gcs5wPeZ_f")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -857,7 +857,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "57ca7888-081f-5fa8-a5a8-456a23f0b8a4"))
+      (tstamps "113c80c6-a855-5293-928c-475fa147f013"))
     (comp
       (ref "R3")
       (value "1.2k")
@@ -871,7 +871,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "A0r417PQzd")
+          (name "SKiDL Tag") "rwYv4TdKSU")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -881,7 +881,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "09d808e0-1c3f-5625-897e-9ec37fbdd024"))
+      (tstamps "96712adc-228c-53b8-8535-0ce80c92b185"))
     (comp
       (ref "Rsn")
       (value "0.27")
@@ -895,7 +895,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "4ddmLwLaDe")
+          (name "SKiDL Tag") "5HxCLV3O2p")
         (field
           (name "SKiDL Line") "bikelight.py:42"))
       (libsource
@@ -905,7 +905,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "5e2dbfc8-677f-5f4b-8466-34660301d955"))
+      (tstamps "4ba48394-d210-5ca6-babf-61158838b134"))
     (comp
       (ref "SW1")
       (value "SW_Push")
@@ -919,7 +919,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "MABPK5uRK2")
+          (name "SKiDL Tag") "tS3SJWvIt7")
         (field
           (name "SKiDL Line") "bikelight.py:141"))
       (libsource
@@ -929,7 +929,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "b33eb976-c94d-5881-b050-7f6722c29828"))
+      (tstamps "c7e58731-7eeb-56e2-bf00-78cb72986c12"))
     (comp
       (ref "U1")
       (value "TP4056")
@@ -943,7 +943,7 @@
         (field
           (name "Datasheet") "https://www.lcsc.com/datasheet/C16581.pdf")
         (field
-          (name "SKiDL Tag") "E9TUS57eep")
+          (name "SKiDL Tag") "R3ZaEkgkIE")
         (field
           (name "SKiDL Line") "bikelight.py:59"))
       (libsource
@@ -953,7 +953,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "2458a4ba-659f-5a20-a991-e85bd76cb973"))
+      (tstamps "f40af7e5-0ee1-5b98-8aab-0c88d02f4fd9"))
     (comp
       (ref "U3")
       (value "ATtiny85-20S")
@@ -967,7 +967,7 @@
         (field
           (name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/atmel-2586-avr-8-bit-microcontroller-attiny25-attiny45-attiny85_datasheet.pdf")
         (field
-          (name "SKiDL Tag") "r8x9khziXO")
+          (name "SKiDL Tag") "lufqJMfzTb")
         (field
           (name "SKiDL Line") "bikelight.py:131"))
       (libsource
@@ -977,7 +977,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "26da0038-8dc4-5f85-a677-7f1c9fd6097c"))
+      (tstamps "a6ba6c55-897c-5b70-a7de-8a823aacd097"))
     (comp
       (ref "U4")
       (value "TPS61500")
@@ -991,7 +991,7 @@
         (field
           (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps61500.pdf")
         (field
-          (name "SKiDL Tag") "RXp9Ra455E")
+          (name "SKiDL Tag") "XNDdxHuKsg")
         (field
           (name "SKiDL Line") "bikelight.py:102"))
       (libsource
@@ -1001,7 +1001,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "a0aab531-4e00-5f38-9abf-38f63474322e"))
+      (tstamps "76dbd4de-cf73-5711-815b-442c40e7ad59"))
     (comp
       (ref "U5")
       (value "TPS2121")
@@ -1015,7 +1015,7 @@
         (field
           (name "Datasheet") "https://www.ti.com/lit/ds/symlink/tps2121.pdf")
         (field
-          (name "SKiDL Tag") "aY7cpApLOj")
+          (name "SKiDL Tag") "U4gAkn4qNz")
         (field
           (name "SKiDL Line") "bikelight.py:78"))
       (libsource
@@ -1025,7 +1025,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "ccc1e823-c1b2-5ebe-b78e-954ca7627322")))
+      (tstamps "6c9a96c6-6aa3-5652-bcb8-e7a3b142bfb8")))
   (nets
     (net
       (code 1)

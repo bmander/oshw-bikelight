@@ -65,7 +65,7 @@ to transcribe into KiCad.
 | 7 | AGND | `GND` |
 | 8 | COMP | Cc 470 nF → GND (no series R per datasheet) |
 | 9 | FB | `VLED-` (top of Rsense) |
-| 10 | FREQ | Rfreq 80 kΩ → GND (~1.2 MHz) |
+| 10 | FREQ | Rfreq 82 kΩ → GND (~1.2 MHz) |
 | 11 | OVP | Rov1/Rov2 divider junction (~7.3 V trip) |
 | 12,13,14 | PGND | `GND` |
 | pad | thermal | `GND` + thermal vias |
@@ -94,9 +94,9 @@ to transcribe into KiCad.
 |-----|------|--------|-----------|-------------|
 | U5 | TI **TPS2121RUXR** (LCSC C485916) | `bikelight:TPS2121` | `bikelight:TPS2121_RUX0012A_VQFN-HR-12` | USB-priority power MUX ✅ |
 | R_pr1a | PR1 top (IN1→PR1) | `Device:R` | `R_0805` | **5.1 kΩ** |
-| R_pr1b | PR1 bottom (PR1→GND) | `Device:R` | `R_0805` | **5 kΩ** |
-| R_cp2a | CP2 top (IN2→CP2) | `Device:R` | `R_0805` | **6.65 kΩ** |
-| R_cp2b | CP2 bottom (CP2→GND) | `Device:R` | `R_0805` | **5 kΩ** |
+| R_pr1b | PR1 bottom (PR1→GND) | `Device:R` | `R_0805` | **5.1 kΩ** |
+| R_cp2a | CP2 top (IN2→CP2) | `Device:R` | `R_0805` | **6.8 kΩ** (Basic; ~6.65 k) |
+| R_cp2b | CP2 bottom (CP2→GND) | `Device:R` | `R_0805` | **5.1 kΩ** |
 | R_ilim | ILIM set | `Device:R` | `R_0805` | **30 kΩ** → ~3.5 A limit |
 | C_ss | soft-start | `Device:C` | `C_0805` | **100 nF** → GND |
 | C_in1a,C_in1b | IN1 (USB) caps | `Device:C` | `C_0805`/`C_1206` | 1 µF + **10 µF** (cable ring) |
@@ -130,12 +130,12 @@ to transcribe into KiCad.
 | Rsn | LED sense | `Device:R` | `R_1206` (≥0.25 W) | **0.27 Ω** → I_LED ≈ 0.74 A (~700 lm) |
 | Cin | VIN cap | `Device:C` | `C_1206` | 10 µF (one ceramic) |
 | Cout | VOUT cap | `Device:C` | `C_1206` | 10 µF |
-| Rfreq | FREQ set | `Device:R` | `R_0805` | **80 kΩ** (~1.2 MHz) |
+| Rfreq | FREQ set | `Device:R` | `R_0805` | **82 kΩ** (~1.2 MHz) |
 | Cc | COMP cap | `Device:C` | `C_0805` | **470 nF** (no series R) |
 | Css | soft-start | `Device:C` | `C_0805` | **47 nF** |
 | C_dimc | DIMC cap | `Device:C` | `C_0805` | **1 µF** (flicker-free dim) |
-| Rov1 | OVP top | `Device:R` | `R_0805` | **49.9 kΩ** |
-| Rov2 | OVP bottom | `Device:R` | `R_0805` | **10 kΩ** → ~7.36 V trip |
+| Rov1 | OVP top | `Device:R` | `R_0805` | **51 kΩ** (Basic; ~49.9 k) |
+| Rov2 | OVP bottom | `Device:R` | `R_0805` | **10 kΩ** → ~7.5 V trip |
 
 ### MCU + UI + sensing
 | Ref | Part | Symbol | Footprint | Value/Notes |
@@ -232,8 +232,8 @@ and does USB-priority ORing in one chip — no external FET or Schottky.
 
 ## Computed values
 - **Rsense** = 0.2 V / 0.74 A = **0.27 Ω** (≥0.25 W). I_LED = (0.2/Rsense)×duty. (XHP50 6 V, ~700 lm)
-- **OVP** ~7.36 V: Rov1 **49.9 kΩ**, Rov2 **10 kΩ** (ref 1.229 V).
-- **TPS61500 app**: L1 10 µH/≥3.6 A, Rfreq 80 kΩ, Cc 470 nF, Css 47 nF, C_dimc 1 µF, Cin/Cout 10 µF, D2 SS34.
+- **OVP** ~7.5 V: Rov1 **51 kΩ**, Rov2 **10 kΩ** (ref 1.229 V).
+- **TPS61500 app**: L1 10 µH/≥3.6 A, Rfreq 82 kΩ, Cc 470 nF, Css 47 nF, C_dimc 1 µF, Cin/Cout 10 µF, D2 SS34.
 - **PWM**: 200 Hz–40 kHz, ≥1 % duty, raw (unfiltered) to EN.
 - **USB-C CC**: 5.1 kΩ ×2 (CC1=A5, CC2=B5, separate). **TP4056 PROG** 1.2 kΩ ≈ 1 A; TEMP→GND; CE→VBUS.
 - **VBAT divider** 1 MΩ/300 kΩ.

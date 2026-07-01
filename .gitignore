@@ -35,8 +35,15 @@ firmware/*.hex
 /hardware/Untitled/
 
 # SKiDL run byproducts (regenerated each run)
+*.erc
 hardware/skidl/*.erc
 hardware/skidl/*.log
+*_sklib.py
 hardware/skidl/*_sklib.py
 hardware/skidl/probe.*
 hardware/skidl/skidl_REPL.*
+
+# Regenerable fab outputs (gerbers/drill/CPL/BOM)
+hardware/kicad/bikelight/fab/
+bikelight.log
+skidl.log

@@ -1,5 +1,7 @@
 # Bill of Materials (skeleton)
 
+> Ordering/LCSC/assembly notes (feeder fees, Do-Not-Place list, ATtiny stock risk): see [SOURCING.md](SOURCING.md).
+
 Prices are rough hobbyist-quantity estimates and will be refined as parts are pinned.
 Every line should have ≥2 interchangeable sources before it's considered "final".
 
