@@ -70,7 +70,7 @@ manufacturable implementation without touching its neighbors.
 | **Booster** | TPS61500 (Ext, shallow) | **FP6291** boost + 0.6 V-FB sense-R CC (2.5 A prog. limit → holds 0.7 A) | C18701 | Extended | 0.14 | 16k |
 | — inductor | | 4.7 µH / Isat 2.9 A | C206284 | Extended | 0.04 | 6k |
 | — rectifier | | SS34 Schottky | C8678 | **Basic** | 0.03 | 3.3M |
-| — sense R | | sub-ohm ~0.86 Ω ≥0.5 W (0.6 V/0.7 A) | — | Extended | — | — |
+| — sense R | | **0.91 Ω** 2512 1 W (0.6 V/0.91 → 0.66 A; 0.87 not stocked) | C5448631 | Extended | — | — |
 | **Dimming** | (internal to TPS61500) | **series N-FET PWM**: AO3400A in the LED return, gate = DIM; boost runs steady (flicker-free, no soft-start limit) | C700857 | **Basic** | ~0.02 | huge |
 | — open-LED | | rely on FP6291 internal 16 V OVP (hiccup) + ≥16 V-rated parts (25 V cap, 40 V Schottky, 30 V FET) | — | — | — | — |
 | **Connectors** | THT + Tag-Connect | SMD, JLC-placeable (TBD) | — | — | — | — |
@@ -94,7 +94,7 @@ one-time feeder fee; everything else Basic. No shortages. IC cost ~3× lower tha
   runs to 16 V. Nothing is over-stressed at 16 V, so the internal OVP is a sufficient backstop.
 - **Battery sense = CH32V003 PVD** (no external parts): on battery VSYS≈VBAT, so firmware
   watches VDD via the programmable voltage detector. Sidesteps the ratiometric-ADC problem.
-- **Booster brightness = ~0.69 A / ~700 lm** (Rsense 0.87 Ω; FP6291 2.5 A limit).
+- **Booster brightness = ~0.66 A / ~660 lm** (Rsense 0.91 Ω — nearest stocked 2512; FP6291 2.5 A limit).
 
 ## Modular SKiDL structure (`hardware/skidl/v2/`)
 Each block is a function taking only interface nets, in `blocks/<block>.py`, runnable
@@ -111,7 +111,7 @@ MUX 200s · MCU 300s · booster 400s. New symbols added to `symbols/bikelight.ki
   the nominal 3.0 V floor but still within FP6291 (2.6 V) / CH32V003 (2.7 V) range. Paralleling
   the FETs recovers ~0.1 V; treat `VSYS ≥ 3.0 V` as nominal (drops to ~2.8 V at end-of-charge).
 - **Connectors:** J2/J3 are SMD JST-PH placeholders — confirm the final JLC-placeable part.
-- **Booster:** tune the OVP clamp divider (R403/R404) + sense R power rating on the bench.
+- **Booster:** the 0.91 Ω sense R dissipates ~0.4 W (2512/1 W is fine); verify on the bench.
 - **Firmware:** rewrite the one-button logic for CH32V003 (RISC-V, `ch32v003fun`) —
   `DIM` PWM on PC4/TIM1_CH4, `EN` on PC1, button on PC2, low-batt via PVD.
 

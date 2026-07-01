@@ -1,7 +1,7 @@
 """Booster block (v2) — FP6291 boost constant-current LED driver.
 
 Interface:  VSYS (in) + EN (on/off) + DIM (PWM) -> constant-current LEDP/LEDN.
-- CC: sense R on FB (FB=0.6V -> I_LED = 0.6/Rsense ~= 0.69 A ~ 700 lm).
+- CC: sense R on FB (FB=0.6V -> I_LED = 0.6/0.91 ~= 0.66 A ~ 660 lm; 0.87 not stocked in 2512).
 - Dimming: series AO3400A N-FET in the LED return, gate = DIM (PWM). Boost runs
   steady while the FET chops -> flicker-free, no soft-start limit.
 - Open-LED: rely on the FP6291's internal 16 V OVP (hiccup). A VOUT->FB clamp was
@@ -51,7 +51,7 @@ def booster(VSYS, GND, DIM, EN, LEDP, LEDN):
     q["D"] += LEDN; q["S"] += FB; q["G"] += DIM      # LED return -> FET -> sense node
     u["3"] += FB
     R("R401", "100k")[1, 2] += DIM, GND              # gate pulldown -> off at reset
-    R("R402", "0.87", R2512)[1, 2] += FB, GND        # sense: 0.6V/0.87 ~= 0.69 A
+    R("R402", "0.91", R2512)[1, 2] += FB, GND        # sense: 0.6V/0.91 ~= 0.66 A (0.87 not stocked in 2512)
     # open-LED handled by the FP6291 internal 16 V OVP + >=16 V-rated parts (see docstring)
     return u
 
