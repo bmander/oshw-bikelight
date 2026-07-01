@@ -43,7 +43,10 @@ hardware/skidl/*_sklib.py
 hardware/skidl/probe.*
 hardware/skidl/skidl_REPL.*
 
-# Regenerable fab outputs (gerbers/drill/CPL/BOM)
-hardware/kicad/bikelight/fab/
+# Fab outputs: track the 3 production upload files; ignore loose intermediates
+hardware/kicad/bikelight/fab/*
+!hardware/kicad/bikelight/fab/bikelight-gerbers.zip
+!hardware/kicad/bikelight/fab/bikelight-cpl.csv
+!hardware/kicad/bikelight/fab/bikelight-bom.csv
 bikelight.log
 skidl.log
