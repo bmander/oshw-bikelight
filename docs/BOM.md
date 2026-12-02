@@ -10,7 +10,7 @@ Every line should have ≥2 interchangeable sources before it's considered "fina
 | Ref      | Part                          | Qty | Est. $ | Notes / alternates                     |
 |----------|-------------------------------|-----|--------|----------------------------------------|
 | BT1      | **Protected** Li-ion cell (per case) | 1–2 | 4–9 | 18650 / 21700 / 2×18650∥; internal protection (no on-board IC) |
-| —        | Cell holder (in case)          | 1   | 0.30   | Per-case; wired to board pads, NOT board-mounted |
+| —        | Cell contact plates, 12 × 12 mm (spring −, plate +) | 1 pair/cell | 0.30 | Seat in the cap and sled, wired to J2; the case's cell bay is the holder |
 | J2       | Battery pads / 2-pin JST        | 1   | 0.05   | B+/B− interface so one board fits all cases |
 | U1       | TP4056 charge controller       | 1   | 0.20   | Charges cell from USB (ESOP-8)         |
 | J1       | USB-C recept. TYPE-C-31-M-12   | 1   | 0.10   | LCSC C165948 (JLCPCB Basic); 5.1k ×2 on CC |
@@ -24,7 +24,7 @@ Every line should have ≥2 interchangeable sources before it's considered "fina
 | D1       | **Cree XHP50.2 6 V**, 16 mm MCPCB | 1 | 5–9 | 5000 K; DK `XHP50B-...0D0BJ450E` (70 CRI) or Convoy 90-CRI star |
 | SW1      | 6 mm tactile, C&K PTS645 SMD   | 1   | 0.15   | LCSC C221880; fp `Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92` |
 | —        | Passives (R/C)                 | ~15 | 0.50   | 0603/0805 for hand-soldering           |
-| PCB      | 2-layer, ~50×25 mm             | —   | ~2/ea  | At qty 5 from common fabs               |
+| PCB      | 2-layer, 68 × 25.5 mm             | —   | ~2/ea  | At qty 5 from common fabs               |
 | **Sub**  |                               |     | **~10–16** |                                     |
 
 ## Optics & mechanical
@@ -33,13 +33,19 @@ Every line should have ≥2 interchangeable sources before it's considered "fina
 |------------------------------|-----|--------|------------------------------------|
 | TIR lens: Carclo 10195 (~27°) | 1  | 1.70   | XHP50-matched, medium; oval option 10197 (Mouser/Arrow) |
 | Lens holder: Carclo 10425    | 1   | 0.40   | 20 mm hex holder for the optic     |
-| Printed case (filament)      | —   | ~0.50  | One of 3 variants (18650/21700/2×18650); PETG/ASA |
-| Printed GoPro-style mount tab | —  | ~0.30  | Reuse the GoPro bar-mount ecosystem |
-| M3 screws / heat-set inserts | ~4  | 0.30   |                                    |
-| O-ring / gasket / silicone   | 1   | 0.20   | Weather sealing                    |
+| Heat plate, 3 mm aluminium, 64 × 60 mm | 1 | 3–6 | Cut or sawn flat, five holes; `mechanical/export/shared/heat_plate.step` |
+| Printed case + bar clamp (filament) | ~95–120 cm³ | 2–3 | One of 3 variants; body and bezel ASA, rest PETG/ASA. GoPro fingers are part of the body |
+| Printed soft parts (TPU)     | ~1.3 cm³ | 0.05 | Gasket, button boot, USB plug      |
+| M3 heat-set inserts          | 7   | 0.50   | 4 mm hole, ≤5.5 mm long; 4 head, 3 cap |
+| M3 × 10 socket screws        | 7   | 0.40   | 4 head, 3 cap                      |
+| M3 × 16 screws + nuts        | 4   | 0.30   | Bar clamp                          |
+| M5 × 20 screw + nut          | 1   | 0.20   | Mount pivot                        |
+| M2 × 6 screws                | 4   | 0.10   | Board to sled, self-threading      |
+| O-ring AS568-018 (18.77 × 1.78) | 1 | 0.20  | Lens seal                          |
+| Neutral-cure silicone, thermal paste | — | 0.30 | Head joints, button boot; MCPCB to plate |
 
-**Rough total: ~$11–16 in parts** (excluding printer/solder time), most of which is
-the cell and LED.
+**Rough total: ~$19–29 in parts** (excluding printer/solder time; the mechanical prices are rough estimates), the largest of which are
+the cell, LED and heat plate.
 
 ## Programming tools (one-time, reusable — NOT per-board)
 

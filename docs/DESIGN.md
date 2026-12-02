@@ -16,9 +16,13 @@ This document captures the architecture and open decisions. It's a living doc.
 4. **One board, many cases:** a single **1S (single-cell-voltage) board** that is
    battery-size-agnostic; the *case* changes to fit different cells for different runtime.
    The board brings the battery out to **pads / a 2-pin connector**, not board-mounted
-   clips, so each case carries its own holder.
+   clips, so each case carries its own cell bay: the bay is the holder, with spring contacts
+   (ordinary 18650 holders are too short for at least some protected cells).
 5. **MCU:** **ATtiny85** — runs directly off the system rail (2.7–5.5 V), no LDO.
-6. **Mount:** **GoPro-style** printed interface.
+6. **Mount:** **GoPro-style** printed interface: two fingers on the body, three on a printed
+   two-piece handlebar clamp (31.8 / 25.4 / 22.2 mm).
+7. **Case:** rear-loading body, sealed head shared by all three cases. See "Mechanical" and
+   [`mechanical/README.md`](../mechanical/README.md).
 
 ## Why boost, not buck
 
@@ -45,7 +49,7 @@ optic** — no penalty to the beam.
  USB-C 5V ─────┬──▶ │ TP4056 charger │ ──▶ charge ─┐
    (charge +   │    └───────────────┘             │
     live power)│                                   ▼
-               │                      Cell(s), in case holder, wired
+               │                      Cell(s), in case bay, wired
                │                      to board pads — 18650 / 21700 /
                │                      2×18650 ∥ depending on case
                │                                   │ VBAT (3.0–4.2 V)
@@ -74,7 +78,8 @@ optic** — no penalty to the beam.
 
 ## Battery / case line-up (one board)
 
-All cases present 3.0–4.2 V (1S) to the board; only the holder + shell change.
+All cases present 3.0–4.2 V (1S) to the board; only the cell bay and the parts
+around it (body, rear cap, gasket, sled) change; the light head and the mount are shared.
 
 | Case      | Cell             | ~Wh | ~Runtime @ full (~4.5 W) | Notes                   |
 |-----------|------------------|-----|--------------------------|-------------------------|
@@ -90,7 +95,7 @@ runs ~8 hr, or indefinitely while plugged.
 | Block       | Part                                             | Why                                              |
 |-------------|--------------------------------------------------|--------------------------------------------------|
 | Cell        | 1S: 18650 / 21700 / 2×18650∥ (per case)           | All present one cell voltage; user-replaceable   |
-| Battery I/F | B+/B− pads or 2-pin JST on board → holder in case | Decouples one board from many cell sizes         |
+| Battery I/F | B+/B− pads or 2-pin JST on board → contacts in the case's cell bay | Decouples one board from many cell sizes         |
 | Charge      | TP4056 + USB-C (5.1k CC resistors)                | Canonical single-cell USB charger                |
 | Power path  | **TI TPS2121** priority power MUX                  | Single-chip USB-priority ORing, internal ideal diodes, 4.5 A; carries the boost's ~2.3 A low-batt draw |
 | Protection  | **In the cell** (protected 18650)                  | Over-discharge/over-current in the cell's PCB — no on-board IC, single ground. (Unprotected-cell variant: re-add DW01A+FS8205.) |
@@ -98,10 +103,10 @@ runs ~8 hr, or indefinitely while plugged.
 |             | I_LED set by Rsense: I = 0.200 V / Rsense          | **0.27 Ω → ~0.74 A** (~700 lm); flicker-free DC dimming |
 |             | Headroom alt (not used): ADI LT3478 (~$4, DK/Mouser) | only if we ever push back toward 700 lm        |
 | LED         | **Cree XHP50.2 6 V** (2 dies in series), 16 mm MCPCB | ~700 lm @ 0.74 A, ~5.5 V Vf; one emitter/optic |
-| Optic       | **Carclo 10195** 20 mm medium TIR (~27°) + 10425 holder | road beam; head ID ≥ ~25 mm. Oval option: Carclo 10197 |
+| Optic       | **Carclo 10195** 20 mm medium TIR (~27°) + 10425 holder | road beam; head bore 24.5 mm. Oval option: Carclo 10197 |
 | Dimming     | Raw ATtiny PWM → EN pin; 1 µF cap on DIMC          | Chip filters internally → steady DC, no flicker; same pin = on/off |
 | MCU         | ATtiny85                                          | Runs off VSYS, Arduino-flashable                  |
-| Button      | 6 mm tactile, side-mounted                        | One-button UI                                    |
+| Button      | 6 mm tactile, on top of the board, pressed through a TPU boot in the roof | One-button UI |
 
 > **Power-path history:** the integrated charger+path MCP73871 was evaluated and **rejected**
 > — its power path is rated ~2 A (recommended <1 A) and can't carry the boost's ~2.3 A
@@ -121,8 +126,11 @@ cheap, LCSC-orderable TPS61500 is the right part (no need for the ~$4 LT3478). O
 
 ## Thermal note
 
-~4 W continuous at the emitter is real heat but modest. The LED needs a solid path: MCPCB clamped
-to the metal front bezel / a heat slug, not floating in plastic. The TPS61500 (~0.6–0.8 W,
+~4 W continuous at the emitter is real heat but modest. The MCPCB clamps to a **64 × 60 × 3 mm
+aluminium heat plate** between the bezel and the body, standing out past both so its rim and faces are
+in the wind. At a pessimistic 2.4 W of heat (0.66 A × 5.5 V × 0.65) the hand calculation in the model
+gives 9–11 K over the air at riding speed and 40–48 K standing still at full power, so the body and bezel
+that touch it want ASA. Nothing steps the brightness down; unmeasured. The TPS61500 (~0.6–0.8 W,
 HTSSOP-14 PowerPad) needs thermal vias under the pad and a copper pour. At this power level a
 good mechanical heat path is sufficient — the NTC thermal-sensing option was dropped in the
 component-reduction pass (PB4 is left as a spare ADC if you want to re-add it later).
@@ -150,25 +158,34 @@ Target: <300 lines of readable C; Arduino toolchain or avr-gcc; flashable with a
 
 ## Mechanical
 
-- Two printed shells (front bezel + body), 2–3 M3 screws, gasket at the seam → IPX4-ish.
-- LED MCPCB clamps to the metal front bezel / heat slug for the thermal path.
-- **GoPro-style** printed mounting tab on the body.
-- USB-C port behind a printed flap or silicone plug.
-- Print in PETG/ASA for outdoor UV/heat tolerance.
-- **Three case variants** (Compact/Standard/Long-run) share the same board mounting,
-  electronics bay, and front bezel; only the battery compartment differs.
+Modelled in Solvent under [`mechanical/`](../mechanical/README.md), which has the parts, print
+orientations, assembly and what to verify first. Nothing has been printed yet.
+
+- Three printed shells: **bezel**, **body** and **rear cap** (three M3 screws), so the cells change from
+  the rear without opening the light head.
+- The board screws to a printed **sled** (4 × M2) that slides in from the rear and carries the positive
+  contacts; the cap carries the negative ones.
+- LED MCPCB clamps to the aluminium heat plate (see Thermal note); four M3 through bezel and plate
+  into heat-set inserts in the body.
+- **Mount:** two GoPro fingers printed on the body; a two-piece clamp with three fingers on the bar.
+- **Sealing:** O-ring (AS568-018) at the lens, silicone bead at the joints that stay shut, TPU gasket at the cap,
+  TPU boot over the button, TPU plug in the USB-C port. Splash-resistant is the aim, untested.
+- Body and bezel in **ASA**; cap, sled and clamp in PETG or ASA; the soft parts in TPU.
+- **Three case variants** (Compact/Standard/Long-run) share the board mounting, electronics bay,
+  light head and mount; only the battery compartment differs.
 
 ## Remaining open decisions
 
-1. **Sealing approach:** printed gasket vs. O-ring vs. silicone bead.
-2. **Mechanical:** the Carclo 20 mm optic (~21.8 mm OD) sets a **light-head inner diameter
-   of ~24–26 mm** — size the bezel/case around that.
-3. **No StVZO sharp-cutoff optic** exists for the big XHP50 emitter; the Carclo 10197 elliptical
+1. **Mechanical, to verify before printing:** the J2/J3 connector height (6.2 mm assumed), the
+   Carclo optic stack (12.6 mm holder height, 21.5 mm diameter assumed), and whether a USB-C plug seats fully with
+   J1 0.52 mm inside the board edge.
+2. **No StVZO sharp-cutoff optic** exists for the big XHP50 emitter; the Carclo 10197 elliptical
    (oval ~45×20°) is the "street" option. A true cutoff would need a 3 V single-die emitter,
    which breaks the 6 V/boost power path — accepted trade-off.
 
 > **Resolved:** LED = **Cree XHP50.2 6 V** at ~0.74 A (~700 lm, Rsense 0.27 Ω); optic = **Carclo
 > 10195** (~27°) + 10425 holder; driver = **TPS61500** (now with ~43 % current-limit margin).
+> Sealing and light-head size: see Mechanical (24.5 mm bore).
 
 ## Bill of materials
 
